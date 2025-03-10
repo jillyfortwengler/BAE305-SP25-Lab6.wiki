@@ -199,6 +199,222 @@ void leftMotor(int motorSpeed)                        //function for driving the
 
 ~~~~
 # Results
+## Part 1 - Learn to Listen
+
+Once the RedBoard is connected to the Arduino, we altered the code to match our circuit. This code displayed the distance measured from the ultrasonic sensor in the Serial Monitor output. We tested the ultrasonic sensor by comparing the sensor measured values to a ruler measured values. They were very similar, but the sensor jumped between values very fast which made it hard to take precise measurements. Below is our altered code we used that displayed the measured distance. 
+~~~~
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+}
+
+/********************************************************************************/
+void loop()
+{
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  duration = pulseIn(echoPin, HIGH);
+  distance = (duration*.0343)/2;
+  Serial.print("Distance: ");
+  Serial.println(distance);
+  delay(100);
+~~~~
+
+## Part 2 - Move it
+After moving the pins that connected the ultrasonic sensor, connecting the RedBoard, motor driver, and motors we altered the code to match our specific circuit. To make altering the code easier, we changed the commands that affected distance to alter the speed instead. There are three speed settings, slow, medium, and fast. This lab only required us to be able to change the speed, so the distance was irrelevant. Within the code, the program prompts the user to input a direction followed by a speed (speed replaced direction). We tested the program and made changes when it popped up red. Most of the errors we made were missing brackets. 
+
+Finally, after we confirmed our code worked with all speed and directions we adjusted the code one last time. This time we added an "if" statement for when the distance is read by the Arduino to be greater than 10 the motor will run, "else" the motor will stop. This means when an object gets within 10cm of the sensor the motor will stop automatically. 
+~~~~
+
+
+
+//the right motor will be controlled by the motor A pins on the motor driver
+const int AIN1 = 13;           //control pin 1 on the motor driver for the right motor
+const int AIN2 = 12;            //control pin 2 on the motor driver for the right motor
+const int PWMA = 11;            //speed control pin on the motor driver for the right motor
+
+//the left motor will be controlled by the motor B pins on the motor driver
+const int PWMB = 10;           //speed control pin on the motor driver for the left motor
+const int BIN2 = 9;           //control pin 2 on the motor driver for the left motor
+const int BIN1 = 8;           //control pin 1 on the motor driver for the left motor
+
+int switchPin = 7;             //switch to turn the robot on and off
+
+const int driveTime = 100;      //this is the number of milliseconds that it takes the robot to drive 1 inch
+                               //it is set so that if you tell the robot to drive forward 25 units, the robot drives about 25 inches
+
+const int turnTime = 8;        //this is the number of milliseconds that it takes to turn the robot 1 degree
+                               //it is set so that if you tell the robot to turn right 90 units, the robot turns about 90 degrees
+
+                               //Note: these numbers will vary a little bit based on how you mount your motors, the friction of the
+                               //surface that your driving on, and fluctuations in the power to the motors.
+                               //You can change the driveTime and turnTime to make them more accurate
+
+const int trigPin = 6;
+const int echoPin =7;
+
+
+
+float duration, distance;
+
+String botDirection;           //the direction that the robot will drive in (this change which direction the two motors spin in)
+//String distance;               //the distance to travel in each direction
+String speed;
+/********************************************************************************/
+void setup()
+{
+ // pinMode(switchPin, INPUT_PULLUP);   //set this as a pullup to sense whether the switch is flipped
+
+  //set the motor control pins as outputs
+  pinMode(AIN1, OUTPUT);
+  pinMode(AIN2, OUTPUT);
+  pinMode(PWMA, OUTPUT);
+
+  pinMode(BIN1, OUTPUT);
+  pinMode(BIN2, OUTPUT);
+  pinMode(PWMB, OUTPUT);
+
+  Serial.begin(9600);           //begin serial communication with the computer
+
+  //prompt the user to enter a command
+  Serial.println("Enter a direction followed by a speed.");
+  Serial.println("f = forward, b = backward, r = turn right, l = turn left");
+  Serial.println("1 = low, 2 = medium, 3 = fast");
+  Serial.println("Example command: f 2 ");
+
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+}
+
+/********************************************************************************/
+void loop()
+{
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  duration = pulseIn(echoPin, HIGH);
+  distance = (duration*.0343)/2;
+  Serial.print("Distance: ");
+  Serial.println(distance);
+  delay(100);
+
+
+if (distance > 10)
+  {                                                   //if the switch is in the ON position
+    if (Serial.available() > 0)                         //if the user has sent a command to the RedBoard
+    
+      botDirection = Serial.readStringUntil(' ');       //read the characters in the command until you reach the first space
+      //distance = Serial.readStringUntil(' ');          
+      speed = Serial.readStringUntil(' ');//read the characters in the command until you reach the double space
+
+      //print the command that was just received in the serial monitor
+      Serial.print(botDirection);
+      Serial.print(" ");
+      Serial.println(speed);
+
+       int mSpeed = 0; 
+       if (speed == "1") 
+       { 
+        mSpeed = 100; // Set low speed 
+      }
+       else if (speed == "2") 
+       { 
+        mSpeed = 150; // Set medium speed 
+      } 
+      else if (speed == "3")
+      { 
+        mSpeed = 200; // Set high speed 
+      } 
+
+      if (botDirection == "f")                         //if the entered direction is forward
+      {
+        rightMotor(mSpeed);                                //drive the right wheel forward
+        leftMotor(mSpeed);                                 //drive the left wheel forward
+        //delay(driveTime * distance.toInt());            //drive the motors long enough travel the entered distance
+       // rightMotor(0);                                  //turn the right motor off
+        //leftMotor(0);                                   //turn the left motor off
+      }
+      else if (botDirection == "b")                    //if the entered direction is backward
+      {
+        rightMotor(-mSpeed);                               //drive the right wheel forward
+        leftMotor(-mSpeed);                                //drive the left wheel forward
+       // delay(driveTime * distance.toInt());            //drive the motors long enough travel the entered distance
+       // rightMotor(0);                                  //turn the right motor off
+       // leftMotor(0);                                   //turn the left motor off
+      }
+      else if (botDirection == "r")                     //if the entered direction is right
+      {
+        rightMotor(-mSpeed);                               //drive the right wheel forward
+        leftMotor(mSpeed);                                 //drive the left wheel forward
+       // delay(turnTime * distance.toInt());             //drive the motors long enough turn the entered distance
+        //rightMotor(0);                                  //turn the right motor off
+        //leftMotor(0);                                   //turn the left motor off
+      }
+      else if (botDirection == "l")                   //if the entered direction is left
+      {
+        rightMotor(mSpeed);                                //drive the right wheel forward
+        leftMotor(-mSpeed);                                //drive the left wheel forward
+       // delay(turnTime * distance.toInt());             //drive the motors long enough turn the entered distance
+        //rightMotor(0);                                  //turn the right motor off
+       // leftMotor(0);                                   //turn the left motor off
+      }
+    }
+  
+ else
+  {
+   rightMotor(0);                                  //turn the right motor off
+   leftMotor(0);                                   //turn the left motor off
+  }
+}
+
+/********************************************************************************/
+void rightMotor(int motorSpeed)                       //function for driving the right motor
+{
+  if (motorSpeed > 0)                                 //if the motor should drive forward (positive speed)
+  {
+    digitalWrite(AIN1, HIGH);                         //set pin 1 to high
+    digitalWrite(AIN2, LOW);                          //set pin 2 to low
+  }
+  else if (motorSpeed < 0)                            //if the motor should drive backward (negative speed)
+  {
+    digitalWrite(AIN1, LOW);                          //set pin 1 to low
+    digitalWrite(AIN2, HIGH);                         //set pin 2 to high
+  }
+  else                                                //if the motor should stop
+  {
+    digitalWrite(AIN1, LOW);                          //set pin 1 to low
+    digitalWrite(AIN2, LOW);                          //set pin 2 to low
+  }
+  analogWrite(PWMA, abs(motorSpeed));                 //now that the motor direction is set, drive it at the entered speed
+}
+
+/********************************************************************************/
+void leftMotor(int motorSpeed)                        //function for driving the left motor
+{
+  if (motorSpeed > 0)                                 //if the motor should drive forward (positive speed)
+  {
+    digitalWrite(BIN1, HIGH);                         //set pin 1 to high
+    digitalWrite(BIN2, LOW);                          //set pin 2 to low
+  }
+  else if (motorSpeed < 0)                            //if the motor should drive backward (negative speed)
+  {
+    digitalWrite(BIN1, LOW);                          //set pin 1 to low
+    digitalWrite(BIN2, HIGH);                         //set pin 2 to high
+  }
+  else                                                //if the motor should stop
+  {
+    digitalWrite(BIN1, LOW);                          //set pin 1 to low
+    digitalWrite(BIN2, LOW);                          //set pin 2 to low
+  }
+  analogWrite(PWMB, abs(motorSpeed));                 //now that the motor direction is set, drive it at the entered speed
+}
+~~~~
 
 # Discussion
 
