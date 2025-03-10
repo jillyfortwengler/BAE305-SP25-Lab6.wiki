@@ -21,11 +21,10 @@ The ultrasonic sensor must be wired to the RedBoard and connected to the compute
 
 ![image](https://github.com/user-attachments/assets/779a37fe-3100-4be8-b767-0afd7889b150)
 
-![image](https://github.com/user-attachments/assets/41aa72d7-9b16-4034-9ee5-01dbf011188a)
-
-
 Utilizing the Arduino project hub base code (linked below) for the ultrasonic sensor we are able to test the algorithm. To confirm the code is working, measure the distance from the ultrasonic sensor using a ruler. Compare the measured values with the values displayed in the serial monitor from the Arduino code. The code from Arduino Project Hub must be edited to work with your circuit.  
 https://projecthub.arduino.cc/Isaac100/getting-started-with-the-hc-sr04-ultrasonic-sensor-7cabe1 
+
+![image](https://github.com/user-attachments/assets/41aa72d7-9b16-4034-9ee5-01dbf011188a)
 
 ## Part 2 - Move It
 Keeping the ultrasonic sensor on the breadboard, change the pins in the RedBoard to pins 7 and 6. Connect the motor driver and two motors to the redboard following the schematic in Figure 3. 
