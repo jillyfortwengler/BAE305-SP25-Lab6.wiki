@@ -224,9 +224,13 @@ void loop()
 ~~~~
 
 ## Part 2 - Move it
-After moving the pins that connected the ultrasonic sensor, connecting the RedBoard, motor driver, and motors we altered the code to match our specific circuit. To make altering the code easier, we changed the commands that affected distance to alter the speed instead. There are three speed settings, slow, medium, and fast. This lab only required us to be able to change the speed, so the distance was irrelevant. Within the code, the program prompts the user to input a direction followed by a speed (speed replaced direction). We tested the program and made changes when it popped up red. Most of the errors we made were missing brackets. 
+After moving the pins that connected the ultrasonic sensor, connecting the RedBoard, motor driver, and motors we altered the code to match our specific circuit. To make altering the code easier, we changed the commands that affected distance to alter the speed instead. There are three speed settings, slow, medium, and fast. This lab only required us to be able to change the speed, so the distance was irrelevant. Within the code, the program prompts the user to input a direction followed by a speed (speed replaced direction). We tested the program and made changes when it popped up red. Most of the errors we made were missing brackets. Our circuit is shown below. 
+
+![image](https://github.com/user-attachments/assets/0e322fd4-a911-4dfa-83df-e13b3876251d)
+
 
 Finally, after we confirmed our code worked with all speed and directions we adjusted the code one last time. This time we added an "if" statement for when the distance is read by the Arduino to be greater than 10 the motor will run, "else" the motor will stop. This means when an object gets within 10cm of the sensor the motor will stop automatically. 
+
 ~~~~
 
 
@@ -417,5 +421,12 @@ void leftMotor(int motorSpeed)                        //function for driving the
 ~~~~
 
 # Discussion
+## Part 1 - Learn to Listen
+Using the ruler we tested the resolution of the sensing system. Resolution is the smallest measurement the system can define. We tested the accuracy of the ultrasonic sensor and found....
+
+When we tried to move the obstacle by a millimeter this helped us determine how precise the system is. The values being read by the sensor were computing fast the number kept changing within small increments. This made it difficult for us to notice a measurable difference when the distance was only changed by a millimeter.  
+
+## Part 2 - Move it
+When we tested the code while adjusting the different levels of speed for the motors, we found the minimum speed for the motors to move forward was .....
 
 # Conclusion
