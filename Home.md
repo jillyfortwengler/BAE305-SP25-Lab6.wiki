@@ -422,11 +422,15 @@ void leftMotor(int motorSpeed)                        //function for driving the
 
 # Discussion
 ## Part 1 - Learn to Listen
-Using the ruler we tested the resolution of the sensing system. Resolution is the smallest measurement the system can define. We tested the accuracy of the ultrasonic sensor and found....
+Using the ruler we tested the resolution of the sensing system. Resolution is the smallest measurement the system can define. We tested the accuracy of the ultrasonic sensor and found that the system was not exactly precise, but always within at least a millimeter. However, other groups had a different experience, in which reliability and distance had an inverse relationship, decreasing as the distance became farther away. The discrepancy between groups can be attributed to multiple factors, the most likely of which being the quality of the part itself. Manufacturing can introduce small discrepancies in the process and affect the efficiency of the sensing system overall.
 
 When we tried to move the obstacle by a millimeter this helped us determine how precise the system is. The values being read by the sensor were computing fast the number kept changing within small increments. This made it difficult for us to notice a measurable difference when the distance was only changed by a millimeter.  
 
-## Part 2 - Move it
-When we tested the code while adjusting the different levels of speed for the motors, we found the minimum speed for the motors to move forward was .....
+## Part 2 - Move it  
+After edidting e found through trial and error that the minimum speed to move the motor forward was 30. Although it makes sense that the value should be 1, there are outside factors that influence the minimum speed. One contributing factor is that there is a level of friction accompanied with turning the motor that must be overcame before it can move. Another reason could have to do with the voltage drop across the H-bridge. If it is too great it can prevent current from reaching the motor, which in turn would prevent the motor from turning properly.
+
 
 # Conclusion
+In this lab, we were introduced to three new components: an ultrasonic sensor, actuator, and an H-bridge. The motors provided in the SparkFun kit were also used in this lab, and focus was placed on how the motors would interact with these components. All three have different functions, but we used them in tandem during this lab exercise. The first component was the ultrasonic sensor, which utilizes echolocation to measure the distance of an object from the sensor. The second was the actuator, which is a device that converts electrical energy into mechanical motion. The final component was the H-bridge, which was utilized in this case to control the speed and direction of the motors. 
+ 
+Overall, the three main objectives from this lab were instructing the student on how to use an H-bridge to control a brush motor, how to integrate sensors into a system, and how to combine multiple different code components. This lab was more code-heavy than previous labs; however, working with code further improved our familiarity with the software process and encouraged the engineering mindset required to weed out the mistakes in our code. Understanding how to modify multiple inputs within a system will be useful for our final project, as we will be taking readings from multiple sources. (soil moisture sensor, water level sensor, etc.)
